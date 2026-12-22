@@ -80,19 +80,6 @@ console.log(business?.tinSucceeded, business?.tinVerification?.status, business?
 
 Each include either succeeded (`*Succeeded: true` plus its data) or did not run (`*Succeeded: false` plus a `*Message` saying why); a failed include never fails the search itself and is never billed. The TIN is echoed back masked. OFAC accepts `ofacSearchType`, `ofacScore` and `ofacSources` in the same options object.
 
-### `getListBySearchQuery`
-
-This function allows you to just get a list of businesses with that searchQuery.
-
-It can accept a `liveData` parameter.
-
-```
-const sosApi = new SosApi(process.env.cobaltIntApiKey);
-
-const results = await sosApi.getListBySearchQuery('pizza', 'wy');
-
-console.log('Results', results);
-```
 ### `searchAllStatesByBusinessName`
 
 This function allows you to send a business name and search all available states for instances of this business.

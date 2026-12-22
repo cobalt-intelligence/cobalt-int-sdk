@@ -167,11 +167,13 @@ export class SosApi {
     }
 
     /**
-     * This function will handle any long polling and return the business details of any business
-     * if found.
-     * @param sosId
-     * @param state
-     * @returns
+     * Searches one state for businesses whose names match a query, through the list endpoint (/search/list), and
+     * returns the matches as a list. An answer that carries a retryId is polled until the result is ready.
+     * @deprecated The list endpoint will be retired; use getBusinessDetails.
+     * @param businessName The business name, or part of one, to search for.
+     * @param state The state to search.
+     * @param liveData Pass false to ask for stored data instead of a live search of the state.
+     * @returns The API's response body, with the matching businesses in its results.
      */
     public async getListBySearchQuery(businessName: string, state: string, liveData?: boolean): Promise<IResponseBody> {
         let url = `https://apigateway.cobaltintelligence.com/v1/search/list?searchQuery=${encodeURIComponent(businessName)}&state=${state}`;

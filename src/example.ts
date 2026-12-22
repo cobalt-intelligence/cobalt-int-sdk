@@ -37,8 +37,6 @@ dotenv.config();
 
     // await getDetailsByPersonName('Peter', '', 'alaska', true, false, false, null, null, null);
 
-    // await getListBySearchQuery('pizza tax sean', 'wy', true);
-
     // Verify TIN
     // await verifyTIN('123456789', 'frank sanchez llc');
 
@@ -70,14 +68,6 @@ async function getDetailsByPersonName(firstName: string, lastName: string, state
     const sosApi = new SosApi(process.env.cobaltIntApiKey);
 
     const details = await sosApi.getDetailsByPersonName(firstName, lastName, state, liveData, screenshot, uccData, street, city, zip, callbackUrl, nameAvailabilityCheck, findRelatedBusinesses);
-
-    console.log('details', details);
-}
-
-async function getListBySearchQuery(searchQuery: string, state: string, liveData?: boolean) {
-    const sosApi = new SosApi(process.env.cobaltIntApiKey);
-
-    const details = await sosApi.getListBySearchQuery(searchQuery, state, liveData);
 
     console.log('details', details);
 }
