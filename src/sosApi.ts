@@ -167,40 +167,6 @@ export class SosApi {
     }
 
     /**
-     * Searches one state for businesses whose names match a query, through the list endpoint (/search/list), and
-     * returns the matches as a list. An answer that carries a retryId is polled until the result is ready.
-     * @deprecated The list endpoint will be retired; use getBusinessDetails.
-     * @param businessName The business name, or part of one, to search for.
-     * @param state The state to search.
-     * @param liveData Pass false to ask for stored data instead of a live search of the state.
-     * @returns The API's response body, with the matching businesses in its results.
-     */
-    public async getListBySearchQuery(businessName: string, state: string, liveData?: boolean): Promise<IResponseBody> {
-        let url = `https://apigateway.cobaltintelligence.com/v1/search/list?searchQuery=${encodeURIComponent(businessName)}&state=${state}`;
-
-        if (this.targetedEnvironment) {
-            url = `https://apigateway.cobaltintelligence.com/${this.targetedEnvironment}/search/list?searchQuery=${encodeURIComponent(businessName)}&state=${state}`;
-        }
-
-        if (liveData === false) {
-            url += '&liveData=false';
-        }
-
-        const axiosResponse = await axios.get(url, {
-            headers: {
-                'x-api-key': this.apiKey
-            }
-        });
-
-        // This will take longer
-        if (axiosResponse.data?.retryId) {
-            return await this.retryBusinessDetails(axiosResponse.data.retryId, 0);
-        }
-
-        return axiosResponse.data;
-    }
-
-    /**
      * This function allows you to send a business name and search all available states for instances
      * of this business.
      * @param businessName 
